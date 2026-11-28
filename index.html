@@ -58,11 +58,12 @@
         .btn-primary:active { transform: translate(2px, 2px); box-shadow: var(--shadow-btn-active); }
 
         .sha { margin-top: 22px; padding-top: 18px; border-top: 1px dashed var(--line-strong); }
-        .sha-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+        .sha-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; }
         .sha-label { font-family: var(--font-mono); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-soft); }
-        .btn-copy { min-height: 44px; padding: 8px 14px; font-size: 0.75rem; background: transparent; color: var(--ink); border-color: var(--line-strong); }
+        .btn-copy { flex: none; min-width: 96px; min-height: 44px; padding: 8px 14px; font-size: 0.75rem; background: transparent; color: var(--ink); border-color: var(--line-strong); }
+        .btn-copy.is-done { color: var(--ok); border-color: var(--ok); }
+        .sha-label.is-hint { font-weight: 500; letter-spacing: 0.02em; text-transform: none; line-height: 1.45; color: var(--ink); }
         .sha code { display: block; margin-top: 8px; font-family: var(--font-mono); font-size: 0.85rem; line-height: 1.7; overflow-wrap: anywhere; color: var(--ink); }
-        .copied { min-height: 3.2em; margin-top: 6px; font-family: var(--font-mono); font-size: 0.78rem; line-height: 1.6; color: var(--ok); } /* room for the longest message on two lines, so nothing below moves */
         .update-note { margin-top: 14px; font-size: 0.95rem; color: var(--ink-soft); }
         .update-note strong { color: var(--ink); }
 
@@ -114,7 +115,7 @@
                     <button class="btn btn-copy" type="button" id="copy-sha" aria-describedby="sha-label">Copy</button>
                 </div>
                 <code id="sha" data-release="sha256">5f580fd05d518a6d274be6125e537b5e791624ab21ed07d7814924e512ff304f</code>
-                <p class="copied" id="copied" role="status"></p>
+                <p class="visually-hidden" id="copied" role="status"></p>
             </div>
         </section>
 
@@ -130,20 +131,27 @@
         <footer><span>Sridevi Industries</span> <span aria-hidden="true">·</span> <a href="https://sridevi-industries.com">sridevi-industries.com</a></footer>
     </main>
     <script>
-        // Copy the checksum; the status line says what happened (no clipboard access = select the text instead).
+        // Copy the checksum. The result shows in place, so no empty space is reserved and nothing moves:
+        // copied = the button says "Copied"; no clipboard access = the checksum is selected and the label
+        // row (beside the button) says how to copy it. A hidden live region announces either result.
         document.getElementById('copy-sha').addEventListener('click', function () {
             var sha = document.getElementById('sha');
+            var button = document.getElementById('copy-sha');
+            var label = document.getElementById('sha-label');
             var status = document.getElementById('copied');
             var selectIt = function () {
                 var range = document.createRange(); range.selectNodeContents(sha);
                 var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(range);
                 var touch = window.matchMedia('(pointer: coarse)').matches;
-                status.textContent = touch
-                    ? 'Not copied automatically. Touch and hold the selected checksum, then tap Copy.'
-                    : 'Not copied automatically. The checksum is selected: press Ctrl+C (⌘C on a Mac).';
+                var hint = touch ? 'Touch and hold the code, then tap Copy.' : 'Selected: press Ctrl+C (⌘C on a Mac).';
+                label.textContent = hint;
+                label.classList.add('is-hint');
+                status.textContent = 'Not copied automatically. ' + hint;
             };
             if (navigator.clipboard && navigator.clipboard.writeText) {
                 navigator.clipboard.writeText(sha.textContent.trim()).then(function () {
+                    button.textContent = 'Copied';
+                    button.classList.add('is-done');
                     status.textContent = 'Checksum copied.';
                 }, selectIt);
             } else {
