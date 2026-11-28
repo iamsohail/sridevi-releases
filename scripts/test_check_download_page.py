@@ -33,6 +33,16 @@ cases = {
     "readme: wrong size": (PAGE, re.sub(r"\(\d+\.\d MB\)", "(999.0 MB)", README, count=1)),
     "readme: no current release section": (PAGE, README.replace("### Current release", "### Release")),
     "readme: duplicated version row": (PAGE, README.replace("| Version |", "| Version | 1.0.0 |\n| Version |", 1)),
+    "page: a second #sha before the real one": (PAGE.replace('<code id="sha"', f'<code id="sha">{WRONG}</code><code id="sha"'), README),
+    "page: repeated id attribute": (PAGE.replace('<code id="sha"', '<code id="x" id="sha"'), README),
+    "page: checksum only inside <template>": (PAGE.replace('<code id="sha" data-release="sha256">', '<template><code id="sha" data-release="sha256">').replace(f"{SHA}</code>", f"{SHA}</code></template>"), README),
+    "readme: correct section commented out, visible one wrong": (PAGE, README.replace("### Current release", "<!--\n### Current release\n\n| SHA-256 | `" + SHA + "` |\n-->\n### Current release", 1).replace(f"`{SHA}`", f"`{WRONG}`").replace(f"| `{WRONG}` |\n-->", f"| `{SHA}` |\n-->")),
+    "readme: whole table commented out": (PAGE, re.sub(r"(### Current release\s*\n)(.*?)(\n## )", lambda m: m.group(1) + "<!--\n" + m.group(2) + "\n-->" + m.group(3), README, count=1, flags=re.S)),
+    "readme: size hidden in a comment": (PAGE, re.sub(r"\((\d+\.\d MB)\)", r"(999.0 MB) <!-- (\1) -->", README, count=1)),
+    "page: empty date": (re.sub(r'data-release="date">[^<]*<', 'data-release="date"><', PAGE), README),
+    "page: not a date": (re.sub(r'data-release="date">[^<]*<', 'data-release="date">soon<', PAGE), README),
+    "page: date differs from README": (re.sub(r'data-release="date">[^<]*<', 'data-release="date">1 Jan 1900<', PAGE), README),
+    "readme: date differs from page": (PAGE, re.sub(r"committed \d{4}-\d{2}-\d{2}", "committed 1900-01-01", README, count=1)),
 }
 
 failures = []
