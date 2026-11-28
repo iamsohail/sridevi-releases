@@ -21,6 +21,8 @@
             --font-body: 'Archivo', -apple-system, 'Helvetica Neue', sans-serif;
             --font-mono: 'IBM Plex Mono', 'Courier New', monospace;
             --shadow-card: 5px 5px 0 rgba(36, 26, 14, 0.07);
+            --shadow-btn: 4px 4px 0 rgba(36, 26, 14, 0.18);
+            --shadow-btn-active: 2px 2px 0 rgba(36, 26, 14, 0.18);
         }
         @media (prefers-color-scheme: dark) {
             :root {
@@ -29,6 +31,8 @@
                 --amber: #D89E4E; --amber-deep: #E2B36B; --on-amber: #191307;
                 --line: #382C17; --line-strong: #4C3D22; --ok: #5FB98A;
                 --shadow-card: 5px 5px 0 rgba(0, 0, 0, 0.35);
+                --shadow-btn: 4px 4px 0 #000;
+                --shadow-btn-active: 2px 2px 0 #000;
             }
         }
         *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -50,15 +54,17 @@
         .facts dd { margin-top: 2px; font-family: var(--font-display); font-weight: 700; font-size: 1.6rem; line-height: 1.2; }
 
         .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 15px 28px; border: 2px solid transparent; border-radius: 4px; font-family: var(--font-mono); font-size: 0.9rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; cursor: pointer; }
-        .btn-primary { margin-top: 22px; width: 100%; background: var(--amber-deep); color: var(--on-amber); box-shadow: 4px 4px 0 rgba(36, 26, 14, 0.18); }
-        .btn-primary:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 rgba(36, 26, 14, 0.18); }
+        .btn-primary { margin-top: 22px; width: 100%; background: var(--amber-deep); color: var(--on-amber); box-shadow: var(--shadow-btn); }
+        .btn-primary:active { transform: translate(2px, 2px); box-shadow: var(--shadow-btn-active); }
 
         .sha { margin-top: 22px; padding-top: 18px; border-top: 1px dashed var(--line-strong); }
         .sha-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
         .sha-label { font-family: var(--font-mono); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-soft); }
         .btn-copy { min-height: 44px; padding: 8px 14px; font-size: 0.75rem; background: transparent; color: var(--ink); border-color: var(--line-strong); }
         .sha code { display: block; margin-top: 8px; font-family: var(--font-mono); font-size: 0.85rem; line-height: 1.7; overflow-wrap: anywhere; color: var(--ink); }
-        .copied { min-height: 1.4em; margin-top: 6px; font-family: var(--font-mono); font-size: 0.78rem; color: var(--ok); }
+        .copied { min-height: 3.2em; margin-top: 6px; font-family: var(--font-mono); font-size: 0.78rem; line-height: 1.6; color: var(--ok); } /* room for the longest message on two lines, so nothing below moves */
+        .update-note { margin-top: 14px; font-size: 0.95rem; color: var(--ink-soft); }
+        .update-note strong { color: var(--ink); }
 
         h2 { margin-top: 40px; font-family: var(--font-display); font-weight: 800; font-size: 1.8rem; line-height: 1.1; text-transform: uppercase; }
         .steps { margin-top: 16px; list-style: none; counter-reset: step; display: grid; gap: 14px; }
@@ -70,13 +76,16 @@
 
         .visually-hidden { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
-        footer { margin-top: 48px; padding-top: 18px; border-top: 1px dashed var(--line-strong); font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.06em; color: var(--ink-faint); }
+        footer a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 2px; white-space: nowrap; }
+        footer { display: flex; flex-wrap: wrap; align-items: center; column-gap: 8px; margin-top: 48px; padding-top: 10px; border-top: 1px dashed var(--line-strong); font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.06em; color: var(--ink-faint); }
 
         @media (max-width: 480px) {
             .page { padding: 24px 16px 48px; }
             .facts { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
             .facts div:last-child { grid-column: 1 / -1; }
             .card { padding: 20px 16px; }
+            footer { flex-direction: column; align-items: flex-start; }
+            footer [aria-hidden="true"] { display: none; }
         }
     </style>
 </head>
@@ -84,8 +93,8 @@
     <main class="page">
         <a class="brand" href="https://sridevi-industries.com"><img src="assets/sridevi-industries-logo.svg" alt="Sridevi Industries" width="104" height="40"></a>
 
-        <p class="kicker">Android app</p>
-        <h1>Download the Sridevi Industries App</h1>
+        <p class="kicker">Sridevi Industries · Android app</p>
+        <h1>Download the Android App</h1>
         <p class="lead">Pricing, quotes, orders and the rest of the business on your Android phone. Install it once; the app tells you when an update is ready.</p>
 
         <!-- Release facts: the CI check (.github/workflows/ci.yml) fails if these differ from app-release.apk. -->
@@ -97,6 +106,7 @@
                 <div><dt>Released</dt><dd data-release="date">9 Oct 2026</dd></div>
             </dl>
             <a class="btn btn-primary" href="app-release.apk" download>Download APK</a>
+            <p class="update-note"><strong>Already installed?</strong> Don't uninstall. Download and install this file over it; your data stays on the phone.</p>
             <div class="sha">
                 <div class="sha-head">
                     <span class="sha-label" id="sha-label">SHA-256 checksum</span>
@@ -111,12 +121,12 @@
         <ol class="steps">
             <li><div><strong>Tap Download APK</strong><p>Use Chrome on the Android phone. The file is saved to Downloads.</p></div></li>
             <li><div><strong>Open the downloaded file</strong><p>Tap the notification when the download finishes, or open Downloads and tap app-release.apk.</p></div></li>
-            <li><div><strong>Allow the install if Android asks</strong><p>Android may say the browser is not allowed to install apps. Tap Settings, turn on "Allow from this source", then go back.</p></div></li>
-            <li><div><strong>Tap Install, then Open</strong><p>An update installs over the app you already have; your data stays on the phone.</p></div></li>
+            <li><div><strong>Allow the install if Android asks</strong><p>Android may say the app you opened the file from (Chrome or Files) can't install apps. Tap Settings. On the Install unknown apps screen, turn on "Allow from this source", then go back and open the file again.</p></div></li>
+            <li><div><strong>Tap Install or Update, then Open</strong><p>An update installs over the app you already have; your data stays on the phone.</p></div></li>
         </ol>
         <p class="note">Checking the file is optional: the SHA-256 of the downloaded file should match the checksum above.</p>
 
-        <footer>Sridevi Industries · <a href="https://sridevi-industries.com">sridevi-industries.com</a></footer>
+        <footer><span>Sridevi Industries</span> <span aria-hidden="true">·</span> <a href="https://sridevi-industries.com">sridevi-industries.com</a></footer>
     </main>
     <script>
         // Copy the checksum; the status line says what happened (no clipboard access = select the text instead).
@@ -126,7 +136,10 @@
             var selectIt = function () {
                 var range = document.createRange(); range.selectNodeContents(sha);
                 var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(range);
-                status.textContent = 'Checksum selected. Copy it from the menu.';
+                var touch = window.matchMedia('(pointer: coarse)').matches;
+                status.textContent = touch
+                    ? 'Not copied automatically. Touch and hold the selected checksum, then tap Copy.'
+                    : 'Not copied automatically. The checksum is selected: press Ctrl+C (⌘C on a Mac).';
             };
             if (navigator.clipboard && navigator.clipboard.writeText) {
                 navigator.clipboard.writeText(sha.textContent.trim()).then(function () {
