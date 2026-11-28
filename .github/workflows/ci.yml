@@ -105,6 +105,8 @@ jobs:
           for e in errors:
               print(f"::error::{e}")
           sys.exit(1 if errors else 0)
+      - name: Download page describes the published APK (SHA-256, size, version)
+        run: python3 scripts/check-download-page.py
 
   ci:     # the ONLY required status check
     if: always()

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Download the Android App | Sridevi Industries</title>
+    <meta name="description" content="Download the Sridevi Industries Android app (APK), check its SHA-256 and follow the install steps.">
+    <meta name="color-scheme" content="light dark">
+    <link rel="icon" href="assets/sridevi-industries-logo.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders:wght@700;800&family=Archivo:wght@400;600&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+    <style>
+        /* Kraft & Ink tokens: the same values as sridevi-industries.com (src/App.css). The theme follows the phone. */
+        :root {
+            --paper: #F6F0E3; --paper-raised: #FDF9F0; --paper-deep: #EEE5D0;
+            --ink: #241A0E; --ink-soft: #5F5344; --ink-faint: #70634D;
+            --amber: #B8742A; --amber-deep: #91581B; --on-amber: #FFF7E8;
+            --line: #DBCEB2; --line-strong: #C4B393; --ok: #24704A;
+            --font-display: 'Big Shoulders', 'Arial Narrow', sans-serif;
+            --font-body: 'Archivo', -apple-system, 'Helvetica Neue', sans-serif;
+            --font-mono: 'IBM Plex Mono', 'Courier New', monospace;
+            --shadow-card: 5px 5px 0 rgba(36, 26, 14, 0.07);
+        }
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --paper: #191307; --paper-raised: #221A0C; --paper-deep: #130E05;
+                --ink: #F0E6CF; --ink-soft: #BFB093; --ink-faint: #8F8168;
+                --amber: #D89E4E; --amber-deep: #E2B36B; --on-amber: #191307;
+                --line: #382C17; --line-strong: #4C3D22; --ok: #5FB98A;
+                --shadow-card: 5px 5px 0 rgba(0, 0, 0, 0.35);
+            }
+        }
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: var(--font-body); background: var(--paper); color: var(--ink); line-height: 1.6; -webkit-text-size-adjust: 100%; }
+        a { color: var(--amber-deep); }
+        :focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+
+        .page { max-width: 760px; margin: 0 auto; padding: 32px 20px 56px; }
+        .brand { display: inline-flex; padding: 6px 10px; border-radius: 3px; background: #F6F0E3; }
+        .brand img { display: block; height: 40px; width: auto; }
+
+        .kicker { margin-top: 36px; font-family: var(--font-mono); font-size: 0.78rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--amber-deep); }
+        h1 { margin-top: 10px; font-family: var(--font-display); font-weight: 800; font-size: clamp(2.4rem, 8vw, 3.6rem); line-height: 1; text-transform: uppercase; }
+        .lead { margin-top: 14px; color: var(--ink-soft); max-width: 560px; }
+
+        .card { margin-top: 28px; background: var(--paper-raised); border: 1px solid var(--line-strong); border-radius: 4px; box-shadow: var(--shadow-card); padding: 24px; }
+        .facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+        .facts dt { font-family: var(--font-mono); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-soft); }
+        .facts dd { margin-top: 2px; font-family: var(--font-display); font-weight: 700; font-size: 1.6rem; line-height: 1.2; }
+
+        .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 15px 28px; border: 2px solid transparent; border-radius: 4px; font-family: var(--font-mono); font-size: 0.9rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; cursor: pointer; }
+        .btn-primary { margin-top: 22px; width: 100%; background: var(--amber-deep); color: var(--on-amber); box-shadow: 4px 4px 0 rgba(36, 26, 14, 0.18); }
+        .btn-primary:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 rgba(36, 26, 14, 0.18); }
+
+        .sha { margin-top: 22px; padding-top: 18px; border-top: 1px dashed var(--line-strong); }
+        .sha-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+        .sha-label { font-family: var(--font-mono); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-soft); }
+        .btn-copy { min-height: 44px; padding: 8px 14px; font-size: 0.75rem; background: transparent; color: var(--ink); border-color: var(--line-strong); }
+        .sha code { display: block; margin-top: 8px; font-family: var(--font-mono); font-size: 0.85rem; line-height: 1.7; overflow-wrap: anywhere; color: var(--ink); }
+        .copied { min-height: 1.4em; margin-top: 6px; font-family: var(--font-mono); font-size: 0.78rem; color: var(--ok); }
+
+        h2 { margin-top: 40px; font-family: var(--font-display); font-weight: 800; font-size: 1.8rem; line-height: 1.1; text-transform: uppercase; }
+        .steps { margin-top: 16px; list-style: none; counter-reset: step; display: grid; gap: 14px; }
+        .steps li { counter-increment: step; display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 12px; align-items: start; }
+        .steps li::before { content: counter(step, decimal-leading-zero); font-family: var(--font-display); font-weight: 800; font-size: 1.7rem; line-height: 1.1; color: var(--amber); }
+        .steps strong { color: var(--ink); }
+        .steps p { color: var(--ink-soft); }
+        .note { margin-top: 18px; padding: 14px 16px; border: 1.5px dashed var(--line-strong); border-radius: 4px; color: var(--ink-soft); font-size: 0.95rem; }
+
+        .visually-hidden { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+        footer { margin-top: 48px; padding-top: 18px; border-top: 1px dashed var(--line-strong); font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.06em; color: var(--ink-faint); }
+
+        @media (max-width: 480px) {
+            .page { padding: 24px 16px 48px; }
+            .facts { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+            .facts div:last-child { grid-column: 1 / -1; }
+            .card { padding: 20px 16px; }
+        }
+    </style>
+</head>
+<body>
+    <main class="page">
+        <a class="brand" href="https://sridevi-industries.com"><img src="assets/sridevi-industries-logo.svg" alt="Sridevi Industries" width="104" height="40"></a>
+
+        <p class="kicker">Android app</p>
+        <h1>Download the Sridevi Industries App</h1>
+        <p class="lead">Pricing, quotes, orders and the rest of the business on your Android phone. Install it once; the app tells you when an update is ready.</p>
+
+        <!-- Release facts: the CI check (.github/workflows/ci.yml) fails if these differ from app-release.apk. -->
+        <section class="card" aria-labelledby="release">
+            <h2 id="release" class="visually-hidden">Current release</h2>
+            <dl class="facts">
+                <div><dt>Version</dt><dd data-release="version">2.11.3</dd></div>
+                <div><dt>Size</dt><dd data-release="size">39.2 MB</dd></div>
+                <div><dt>Released</dt><dd data-release="date">9 Oct 2026</dd></div>
+            </dl>
+            <a class="btn btn-primary" href="app-release.apk" download>Download APK</a>
+            <div class="sha">
+                <div class="sha-head">
+                    <span class="sha-label" id="sha-label">SHA-256 checksum</span>
+                    <button class="btn btn-copy" type="button" id="copy-sha" aria-describedby="sha-label">Copy</button>
+                </div>
+                <code id="sha" data-release="sha256">5f580fd05d518a6d274be6125e537b5e791624ab21ed07d7814924e512ff304f</code>
+                <p class="copied" id="copied" role="status"></p>
+            </div>
+        </section>
+
+        <h2>How to Install</h2>
+        <ol class="steps">
+            <li><div><strong>Tap Download APK</strong><p>Use Chrome on the Android phone. The file is saved to Downloads.</p></div></li>
+            <li><div><strong>Open the downloaded file</strong><p>Tap the notification when the download finishes, or open Downloads and tap app-release.apk.</p></div></li>
+            <li><div><strong>Allow the install if Android asks</strong><p>Android may say the browser is not allowed to install apps. Tap Settings, turn on "Allow from this source", then go back.</p></div></li>
+            <li><div><strong>Tap Install, then Open</strong><p>An update installs over the app you already have; your data stays on the phone.</p></div></li>
+        </ol>
+        <p class="note">Checking the file is optional: the SHA-256 of the downloaded file should match the checksum above.</p>
+
+        <footer>Sridevi Industries · <a href="https://sridevi-industries.com">sridevi-industries.com</a></footer>
+    </main>
+    <script>
+        // Copy the checksum; the status line says what happened (no clipboard access = select the text instead).
+        document.getElementById('copy-sha').addEventListener('click', function () {
+            var sha = document.getElementById('sha');
+            var status = document.getElementById('copied');
+            var selectIt = function () {
+                var range = document.createRange(); range.selectNodeContents(sha);
+                var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(range);
+                status.textContent = 'Checksum selected. Copy it from the menu.';
+            };
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(sha.textContent.trim()).then(function () {
+                    status.textContent = 'Checksum copied.';
+                }, selectIt);
+            } else {
+                selectIt();
+            }
+        });
+    </script>
+</body>
+</html>
