@@ -21,3 +21,4 @@ Screens reviewed: 2026-11-28, Codex with images, evidence: docs/ui-review/2026-1
 | D08 | P3 | fixed | #6: the status line reserves two lines, so nothing moves after Copy (02-checksum-copied-390-light.jpg) | |
 | D09 | P1 | fixed | #6: fallback says "Not copied automatically" with touch-and-hold or Ctrl+C / ⌘C steps (03-checksum-selected-390-dark.jpg) | |
 | D10 | P2 | fixed | #6: no empty band under the checksum (it was space reserved for the copy status). The result now shows in place: the button reads "Copied", or the label row explains how to copy, and a hidden live region announces it. No other reserved-empty block on the page (02-checksum-copied-1512-dark.jpg, 03-checksum-selected-375-light.jpg). Found by the coordinator on the after-shots | |
+| D11 | P2 | fixed | #6 (Codex code check): a Copy retry renders the whole state, so no stale "Copied" or hint stays after a success/failure change; browser probe of 6 alternating outcomes | |
