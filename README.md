@@ -17,7 +17,7 @@ Hosts the approved Android release APK for direct download and the app’s updat
 | | |
 |---|---|
 | Version | 2.11.3 (versionCode 41), committed 2026-10-09 (`78e17b0`) |
-| File | `app-release.apk` (about 38 MB), the only file the app and users download |
+| File | `app-release.apk` (39.2 MB), the only file the app and users download |
 | SHA-256 | `5f580fd05d518a6d274be6125e537b5e791624ab21ed07d7814924e512ff304f` |
 | Served | https://iamsohail.github.io/sridevi-releases/app-release.apk (verified 2026-11-18: served bytes match `main`) |
 | Updater | The app reads `latest_version_code`, `update_url`, `apk_sha256` and `force_update` from Firebase Remote Config (managed in `blackbuck-solutions/sridevi-industries-app`), not from this repo. |
