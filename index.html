@@ -74,6 +74,7 @@
         .steps p { color: var(--ink-soft); }
         .note { margin-top: 18px; padding: 14px 16px; border: 1.5px dashed var(--line-strong); border-radius: 4px; color: var(--ink-soft); font-size: 0.95rem; }
 
+        .nowrap { white-space: nowrap; }
         .visually-hidden { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
         footer a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 2px; white-space: nowrap; }
@@ -94,7 +95,7 @@
         <a class="brand" href="https://sridevi-industries.com"><img src="assets/sridevi-industries-logo.svg" alt="Sridevi Industries" width="104" height="40"></a>
 
         <p class="kicker">Sridevi Industries · Android app</p>
-        <h1>Download the Android App</h1>
+        <h1>Download the <span class="nowrap">Android App</span></h1>
         <p class="lead">Pricing, quotes, orders and the rest of the business on your Android phone. Install it once; the app tells you when an update is ready.</p>
 
         <!-- Release facts: the CI check (.github/workflows/ci.yml) fails if these differ from app-release.apk. -->
