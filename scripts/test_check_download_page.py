@@ -42,6 +42,7 @@ cases = {
     "page: empty date": (re.sub(r'data-release="date">[^<]*<', 'data-release="date"><', PAGE), README),
     "page: not a date": (re.sub(r'data-release="date">[^<]*<', 'data-release="date">soon<', PAGE), README),
     "page: date differs from README": (re.sub(r'data-release="date">[^<]*<', 'data-release="date">1 Jan 1900<', PAGE), README),
+    "readme: section inside an indented code fence": (PAGE, re.sub(r"(### Current release\s*\n.*?)(\n## )", lambda m: "  ```\n" + m.group(1) + "\n  ```" + m.group(2), README, count=1, flags=re.S)),
     "readme: date differs from page": (PAGE, re.sub(r"committed \d{4}-\d{2}-\d{2}", "committed 1900-01-01", README, count=1)),
 }
 

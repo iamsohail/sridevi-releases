@@ -90,7 +90,8 @@ if parser.sha_ids != 1:
 readme = open("README.md", encoding="utf-8").read()
 # What GitHub renders: drop HTML comments and fenced code blocks before reading the table.
 readme = re.sub(r"<!--.*?-->", "", readme, flags=re.S)
-readme = re.sub(r"^(```|~~~).*?^\1[^\n]*$", "", readme, flags=re.M | re.S)
+# Fences may be indented up to three spaces (CommonMark); the closing fence uses the same character.
+readme = re.sub(r"^ {0,3}(`{3,}|~{3,}).*?^ {0,3}\1[^\n]*$", "", readme, flags=re.M | re.S)
 sections = re.findall(r"^### Current release\s*\n(.*?)(?=^#{1,3} |\Z)", readme, re.M | re.S)
 section = sections[0] if len(sections) == 1 else None
 table = {}
