@@ -134,30 +134,34 @@
         // Copy the checksum. The result shows in place, so no empty space is reserved and nothing moves:
         // copied = the button says "Copied"; no clipboard access = the checksum is selected and the label
         // row (beside the button) says how to copy it. A hidden live region announces either result.
-        document.getElementById('copy-sha').addEventListener('click', function () {
+        (function () {
             var sha = document.getElementById('sha');
             var button = document.getElementById('copy-sha');
             var label = document.getElementById('sha-label');
             var status = document.getElementById('copied');
+            var touch = window.matchMedia('(pointer: coarse)').matches;
+            var hint = touch ? 'Touch and hold the code, then tap Copy.' : 'Selected: press Ctrl+C (⌘C on a Mac).';
+            // Every outcome sets the whole state, so a retry never keeps a stale "Copied" or a stale hint.
+            var show = function (copied) {
+                button.textContent = copied ? 'Copied' : 'Copy';
+                button.classList.toggle('is-done', copied);
+                label.textContent = copied ? 'SHA-256 checksum' : hint;
+                label.classList.toggle('is-hint', !copied);
+                status.textContent = copied ? 'Checksum copied.' : 'Not copied automatically. ' + hint;
+            };
             var selectIt = function () {
                 var range = document.createRange(); range.selectNodeContents(sha);
                 var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(range);
-                var touch = window.matchMedia('(pointer: coarse)').matches;
-                var hint = touch ? 'Touch and hold the code, then tap Copy.' : 'Selected: press Ctrl+C (⌘C on a Mac).';
-                label.textContent = hint;
-                label.classList.add('is-hint');
-                status.textContent = 'Not copied automatically. ' + hint;
+                show(false);
             };
-            if (navigator.clipboard && navigator.clipboard.writeText) {
-                navigator.clipboard.writeText(sha.textContent.trim()).then(function () {
-                    button.textContent = 'Copied';
-                    button.classList.add('is-done');
-                    status.textContent = 'Checksum copied.';
-                }, selectIt);
-            } else {
-                selectIt();
-            }
-        });
+            button.addEventListener('click', function () {
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(sha.textContent.trim()).then(function () { show(true); }, selectIt);
+                } else {
+                    selectIt();
+                }
+            });
+        })();
     </script>
 </body>
 </html>
