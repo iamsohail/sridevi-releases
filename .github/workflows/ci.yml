@@ -34,6 +34,8 @@ jobs:
           # A failed diff fails the step (fail closed); grep -c reads all input, so no SIGPIPE under pipefail.
           files=$(git diff --name-only "$base"...HEAD)
           n=$(printf '%s\n' "$files" | grep -cvE '(\.md$|^docs/)|^$') || [ $? -eq 1 ]   # 1 = no code files; 2 = grep error fails the step
+          # README.md holds the Current release table that the download-page check validates, so it is not docs-only.
+          if printf '%s\n' "$files" | grep -qx 'README.md'; then n=$((n + 1)); fi
           if [ "$n" -gt 0 ]; then
             echo "code=true" >> "$GITHUB_OUTPUT"
           else
@@ -105,6 +107,10 @@ jobs:
           for e in errors:
               print(f"::error::{e}")
           sys.exit(1 if errors else 0)
+      - name: Download page describes the published APK (SHA-256, size, version)
+        run: python3 scripts/check-download-page.py
+      - name: The download-page check fails on every known mutation
+        run: python3 scripts/test_check_download_page.py
 
   ci:     # the ONLY required status check
     if: always()
