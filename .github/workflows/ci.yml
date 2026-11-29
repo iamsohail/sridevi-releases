@@ -35,7 +35,8 @@ jobs:
           files=$(git diff --name-only "$base"...HEAD)
           n=$(printf '%s\n' "$files" | grep -cvE '(\.md$|^docs/)|^$') || [ $? -eq 1 ]   # 1 = no code files; 2 = grep error fails the step
           # README.md holds the Current release table that the download-page check validates, so it is not docs-only.
-          if printf '%s\n' "$files" | grep -qx 'README.md'; then n=$((n + 1)); fi
+          readme=$(printf '%s\n' "$files" | grep -cx 'README.md') || [ $? -eq 1 ]   # counted, not grep -q: no SIGPIPE under pipefail
+          n=$((n + readme))
           if [ "$n" -gt 0 ]; then
             echo "code=true" >> "$GITHUB_OUTPUT"
           else
