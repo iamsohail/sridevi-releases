@@ -21,7 +21,7 @@ jobs:
     outputs:
       code: ${{ steps.filter.outputs.code }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
       - id: filter
@@ -50,7 +50,7 @@ jobs:
     # unmeasured: remeasure after ten runs
     timeout-minutes: 60
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: JSON parses, HTML local links exist, nothing tracked over 100 MB
         shell: python3 {0}
         run: |

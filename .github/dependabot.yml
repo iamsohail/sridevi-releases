@@ -1,19 +1,18 @@
-# BlackBuck convention: one grouped PR per ecosystem per run, at most one open at a time
-# (owner 2026-11-06: Dependabot was flooding the mailbox). Security updates still arrive as needed.
+# BlackBuck convention 7.6 (docs/REPO-CONVENTION.md in blackbuck-platform; owner, 22 Dec 2026): GitHub
+# Actions updates, majors included, arrive as one PR a month and security updates as one PR.
 version: 2
 updates:
-- package-ecosystem: github-actions
-  directory: /
-  schedule:
-    interval: monthly
-    time: "04:00"
-    timezone: Asia/Kolkata
-  groups:
-    all-updates:
-      patterns:
-      - '*'
-      update-types:
-      - major
-      - minor
-      - patch
-  open-pull-requests-limit: 1
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+      time: "04:00"
+      timezone: Asia/Kolkata
+    groups:
+      all-updates:
+        patterns: ["*"]
+        update-types: [major, minor, patch]
+      security:
+        applies-to: security-updates
+        patterns: ["*"]
+    open-pull-requests-limit: 1
